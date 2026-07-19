@@ -182,7 +182,7 @@ public final class BuilderCommand implements CommandExecutor, TabCompleter {
             return true;
         }
         PackMetadata data = plugin.metadata().getOrCreate(name);
-        data.dropboxUrl(url);
+        data.dropboxUrl(DropboxUploader.directDownloadUrl(url));
         plugin.metadata().save();
         plugin.message(sender, ChatColor.GREEN + name + " Dropbox 링크를 저장했습니다.");
         plugin.message(sender, ChatColor.GRAY + plugin.publicUrl("redirect", name));

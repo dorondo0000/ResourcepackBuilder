@@ -6,7 +6,7 @@
 
     <groupId>dev.test</groupId>
     <artifactId>resourcepackbuilder</artifactId>
-    <version>1.0.0</version>
+    <version>1.0.1</version>
     <name>ResourcepackBuilder</name>
     <description>Build, host, upload, redirect, and send multiple Minecraft resource packs.</description>
     <url>https://github.com/dorondo0000/ResourcepackBuilder</url>

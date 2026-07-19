@@ -90,21 +90,24 @@ public final class ResourcepackBuilderPlugin extends JavaPlugin implements Liste
             player.sendMessage(prefix() + ChatColor.RED + "리소스팩이 아직 빌드되지 않았습니다: " + name);
             return false;
         }
-        String route;
+        String url;
         if (mode.equalsIgnoreCase("dropbox")) {
             if (data.dropboxUrl().isBlank()) {
                 player.sendMessage(prefix() + ChatColor.RED + "Dropbox 링크가 없습니다: " + name);
                 return false;
             }
-            route = "redirect";
+            // Minecraft's HttpURLConnection does not follow an HTTP -> HTTPS
+            // redirect. Start on Dropbox HTTPS directly to keep downloads off
+            // the Minecraft server's network connection.
+            url = data.dropboxUrl();
         } else {
-            route = "packs";
+            url = publicUrl("packs", name);
         }
         try {
             byte[] hash = HexFormat.of().parseHex(data.sha1());
             String prompt = getConfig().getString("delivery.prompt", "서버 리소스팩을 적용해주세요.");
             boolean required = getConfig().getBoolean("delivery.required", true);
-            player.setResourcePack(data.uuid(), publicUrl(route, name), hash, prompt, required);
+            player.setResourcePack(data.uuid(), url, hash, prompt, required);
             return true;
         } catch (RuntimeException exception) {
             getLogger().log(Level.WARNING, "Failed to send pack " + name + " to " + player.getName(), exception);

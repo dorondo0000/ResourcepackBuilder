@@ -1,5 +1,5 @@
 name: ResourcepackBuilder
-version: 1.0.0
+version: 1.0.1
 main: dev.test.resourcepackbuilder.ResourcepackBuilderPlugin
 api-version: '1.21'
 author: test

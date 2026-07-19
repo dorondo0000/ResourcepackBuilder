@@ -26,7 +26,7 @@ Purpur/Paper 1.21.8용 다중 리소스팩 빌드·배포 플러그인입니다.
 
 ## 설치
 
-1. Releases에서 `ResourcepackBuilder-1.0.0.jar`를 다운로드합니다.
+1. Releases에서 최신 `ResourcepackBuilder-*.jar`를 다운로드합니다.
 2. 서버의 `plugins` 폴더에 JAR을 넣습니다.
 3. 서버를 시작합니다.
 4. 생성된 `plugins/ResourcepackBuilder/config.yml`을 설정합니다.
@@ -199,19 +199,19 @@ delivery:
 
 ```text
 http://PUBLIC-IP:PORT/packs/<팩이름>.zip       # 서버가 직접 전송
-http://PUBLIC-IP:PORT/redirect/<팩이름>.zip    # Dropbox로 302 리다이렉트
+http://PUBLIC-IP:PORT/redirect/<팩이름>.zip    # 브라우저용 Dropbox 302 리다이렉트
 http://PUBLIC-IP:PORT/health                   # 상태 확인
 ```
 
-접속 구성 단계에서 기본 팩 하나를 받게 하려면 `server.properties`에 고정 리다이렉트 주소를 한 번 설정합니다.
+Minecraft 1.21.8은 HTTP에서 HTTPS로 바뀌는 리다이렉트를 따라가지 않습니다. `public-base-url`이 HTTP라면 `server.properties`에는 `packs.yml`에 기록된 Dropbox HTTPS 주소를 직접 넣어야 합니다. 같은 Dropbox 경로를 덮어쓰므로 공유 주소는 유지됩니다.
 
 ```properties
-resource-pack=http://PUBLIC-IP:8080/redirect/test.zip
+resource-pack=https://www.dropbox.com/scl/fi/.../test.zip?rlkey=...&dl=1
 resource-pack-sha1=
 require-resource-pack=true
 ```
 
-같은 주소의 ZIP이 계속 바뀌므로 `server.properties`의 SHA-1은 비워둡니다. `/rb send`는 현재 빌드의 실제 SHA-1과 고정 UUID를 함께 전송합니다.
+같은 Dropbox 주소의 ZIP이 계속 바뀌므로 `server.properties`의 SHA-1은 비워둡니다. `/rb send ... dropbox`도 Dropbox HTTPS 주소를 직접 전송하며, 현재 빌드의 실제 SHA-1과 고정 UUID를 함께 넣습니다. `public-base-url` 자체가 신뢰할 수 있는 HTTPS라면 `/redirect/<팩이름>.zip`도 Minecraft에서 사용할 수 있습니다.
 
 ## `packs.yml`
 
@@ -271,7 +271,7 @@ mvn clean package
 결과물:
 
 ```text
-target/ResourcepackBuilder-1.0.0.jar
+target/ResourcepackBuilder-1.0.1.jar
 ```
 
 개발 서버 폴더 안의 소스를 바로 다시 빌드하고 설치할 때는 포함된 PowerShell 스크립트를 사용할 수 있습니다.

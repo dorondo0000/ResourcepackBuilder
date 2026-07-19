@@ -184,10 +184,21 @@ public final class DropboxUploader {
             + "\",\"mode\":\"overwrite\",\"autorename\":false,\"mute\":true,\"strict_conflict\":false}";
     }
 
-    private static String directDownloadUrl(String url) {
-        if (url.contains("dl=0")) return url.replace("dl=0", "dl=1");
-        if (url.contains("dl=1")) return url;
-        return url + (url.contains("?") ? "&" : "?") + "dl=1";
+    public static String directDownloadUrl(String url) {
+        int fragmentAt = url.indexOf('#');
+        if (fragmentAt >= 0) url = url.substring(0, fragmentAt);
+        int queryAt = url.indexOf('?');
+        String base = queryAt >= 0 ? url.substring(0, queryAt) : url;
+        String query = queryAt >= 0 ? url.substring(queryAt + 1) : "";
+        StringBuilder normalized = new StringBuilder();
+        for (String part : query.split("&")) {
+            if (part.isBlank() || part.startsWith("dl=") || part.startsWith("t=")) continue;
+            if (!normalized.isEmpty()) normalized.append('&');
+            normalized.append(part);
+        }
+        if (!normalized.isEmpty()) normalized.append('&');
+        normalized.append("dl=1");
+        return base + "?" + normalized;
     }
 
     private static void requireSuccess(HttpResponse<String> response, String action) throws IOException {

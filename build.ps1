@@ -5,8 +5,10 @@ $serverRoot = Split-Path -Parent $projectRoot
 $sourceRoot = Join-Path $projectRoot 'src\main\java'
 $resourcesRoot = Join-Path $projectRoot 'src\main\resources'
 $classesRoot = Join-Path $projectRoot 'build\classes'
-$outputJar = Join-Path $projectRoot 'build\ResourcepackBuilder-1.0.0.jar'
-$pluginJar = Join-Path $serverRoot 'plugins\ResourcepackBuilder-1.0.0.jar'
+$pom = [xml](Get-Content -Raw -LiteralPath (Join-Path $projectRoot 'pom.xml'))
+$projectVersion = $pom.project.version
+$outputJar = Join-Path $projectRoot "build\ResourcepackBuilder-$projectVersion.jar"
+$pluginJar = Join-Path $serverRoot 'plugins\ResourcepackBuilder.jar'
 
 $javac = (Get-Command javac -ErrorAction Stop).Source
 $jar = Join-Path (Split-Path -Parent $javac) 'jar.exe'
