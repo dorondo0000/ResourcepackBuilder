@@ -1,0 +1,16 @@
+name: ResourcepackBuilder
+version: 1.0.0
+main: dev.test.resourcepackbuilder.ResourcepackBuilderPlugin
+api-version: '1.21'
+author: test
+description: Builds, hosts, uploads, redirects, and sends multiple resource packs.
+commands:
+  resourcepackbuilder:
+    description: ResourcepackBuilder main command
+    usage: /resourcepackbuilder help
+    aliases: [rb, resoucepackbuilder, resourepackbuilder]
+    permission: resourcepackbuilder.admin
+permissions:
+  resourcepackbuilder.admin:
+    description: Allows every ResourcepackBuilder command
+    default: op
