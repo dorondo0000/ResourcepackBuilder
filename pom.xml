@@ -4,11 +4,11 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>dev.test</groupId>
+    <groupId>kr.dorondo</groupId>
     <artifactId>resourcepackbuilder</artifactId>
-    <version>1.0.1</version>
+    <version>2.0.0</version>
     <name>ResourcepackBuilder</name>
-    <description>Build, host, upload, redirect, and send multiple Minecraft resource packs.</description>
+    <description>Upload the server resource pack folder to a GitHub release and send it to players.</description>
     <url>https://github.com/dorondo0000/ResourcepackBuilder</url>
 
     <properties>

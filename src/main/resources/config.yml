@@ -1,43 +1,13 @@
-# ResourcepackBuilder
-# Source folders: plugins/ResourcepackBuilder/resourcepacks/<pack-name>/
-# Built ZIP files: plugins/ResourcepackBuilder/builds/<pack-name>.zip
+# 올릴 GitHub 저장소(소유자/이름)와 릴리즈 이름(태그). 릴리즈가 없으면 /build 때 만든다.
+# 같은 저장소의 다른 릴리즈는 건드리지 않는다.
+repository: 소유자/저장소
+release: my-pack
 
-web-server:
-  enabled: true
-  bind-address: "0.0.0.0"
-  port: 8080
+# GitHub 토큰(repo 권한). 비워 두면 GITHUB_TOKEN 환경 변수나 로그인된 GitHub CLI(gh auth login)를 쓴다.
+token: ''
 
-  # Leave empty to detect the public IPv4 automatically and combine it with
-  # the port above. Set this only when using a domain, reverse proxy, custom
-  # external port, or HTTPS. Do not end it with '/'.
-  # Example: https://packs.example.com
-  public-base-url: ""
+# 리소스팩 폴더(서버 폴더 기준)
+folder: pack
 
-delivery:
-  # local: this server sends the ZIP itself
-  # dropbox: this server sends a tiny redirect and Dropbox sends the ZIP
-  default-mode: "dropbox"
-  required: true
-  prompt: "서버 리소스팩을 적용해야 접속할 수 있습니다."
-
-  # Empty means disabled. Example: "test"
-  send-on-join-pack: ""
-  send-on-join-delay-ticks: 1
-
-dropbox:
-  enabled: false
-
-  # When true, /rb build <pack> uploads immediately after a successful build.
-  upload-after-build: true
-
-  # Recommended: create a Dropbox API app with App Folder access and grant
-  # files.content.write, files.metadata.read, sharing.read, and sharing.write.
-  app-key: ""
-  app-secret: ""
-  refresh-token: ""
-
-  # Temporary alternative for testing. Short-lived access tokens expire.
-  access-token: ""
-
-  destination-folder: "/resourcepacks"
-  chunk-size-mib: 8
+# 접속할 때 자동으로 보내기(/dr 로 켜고 끔)
+send-on-join: true
